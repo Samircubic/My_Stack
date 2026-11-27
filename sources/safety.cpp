@@ -1,11 +1,11 @@
 #include <stdio.h>
-#include <malloc.h>
+#include <stdlib.h>
 #include <assert.h>
 #include <math.h>
 
 #include "../headers/safety.h"
     //TODO func- verify check
-void plant_bird (stack_t *stk) //TODO my_assert -Dassert
+void plant_bird (edu_stack_t *stk) //TODO my_assert -Dassert
 {
     STACK_ASSERT;
 
@@ -16,7 +16,7 @@ void plant_bird (stack_t *stk) //TODO my_assert -Dassert
 
 //----------------------------------------------------------------------
 
-void check_bird (stack_t *stk, const char *file, int line) //TODO static-func
+void check_bird (edu_stack_t *stk, const char *file, int line) //TODO static-func
 {
     STACK_ASSERT;
 
@@ -40,7 +40,7 @@ void check_bird (stack_t *stk, const char *file, int line) //TODO static-func
 
 //----------------------------------------------------------------------
 
-int stack_error (stack_t *stk, const char *file, int line)
+int stack_error (edu_stack_t *stk, const char *file, int line)
 {
     if (stk == 0) //TODO macro-local MACRO_
     {

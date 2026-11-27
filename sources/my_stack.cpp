@@ -1,13 +1,12 @@
 #include <stdio.h>
-#include <malloc.h>
+#include <stdlib.h>
 #include <assert.h>
 #include <math.h> //TODO -E
 #include "../headers/my_stack.h" //TODO -I/headers g++
-#include "../headers/data_typ"
 
 int main ()
 {
-    stack_t *stk = ctor_stack (); //static - func and ... функция статик транслирует код функции только один раз в один файл, вполне можно использовать для защиты программы от взлома через некоторые функции
+    edu_stack_t *stk = ctor_stack (); //static - func and ... функция статик транслирует код функции только один раз в один файл, вполне можно использовать для защиты программы от взлома через некоторые функции
     assert (stk);
     stk->creation_file = "stk"; //TODO __FILE__, read about # aqnd ## in define, __FUNC__
     stk->creation_line = 52;
@@ -47,9 +46,9 @@ int main ()
 
 //----------------------------------------------------------------------
 
-stack_t* ctor_stack ()
+edu_stack_t* ctor_stack ()
 {
-    stack_t *stk = (stack_t*) calloc (1, sizeof (stack_t));
+    edu_stack_t *stk = (edu_stack_t*) calloc (1, sizeof (edu_stack_t));
     assert (stk);
 
     return stk;
@@ -57,7 +56,7 @@ stack_t* ctor_stack ()
 
 //----------------------------------------------------------------------
 
-void get_point_stack (stack_t *stk) //TODO file
+void get_point_stack (edu_stack_t *stk) //TODO file
 {
     assert (stk);
 
@@ -77,14 +76,14 @@ void get_point_stack (stack_t *stk) //TODO file
 
 //----------------------------------------------------------------------
 
-int dump (stack_t *stk, const char *file, int line)
+int dump (edu_stack_t *stk, const char *file, int line)
 {
     CHECK_BIRD;
 
     printf ("ctack_t [" blue "%p" black "]\n", stk);
 
     printf ("called from " green "%s" black ": " green "%d\n" black, file, line);
-    printf ("\tname " green "%s " black "born at " green "%d" black ": "green"\n" black, stk->creation_file, stk->creation_line);
+    printf ("\tname " green "%s " black "born at " green "%d" black ": " green "\n" black, stk->creation_file, stk->creation_line);
 
     printf ("\t{\n");
 
@@ -117,7 +116,7 @@ int dump (stack_t *stk, const char *file, int line)
 
 //----------------------------------------------------------------------
 
-int dtor_stack (stack_t *stk)
+int dtor_stack (edu_stack_t *stk)
 {
     CHECK_BIRD;
 
